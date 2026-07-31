@@ -36,15 +36,23 @@ app.delete('/users/:id', (req, res) => {
 
     users.splice(index,1);
     res.status(201).json({result:"Removido!"});
-    })
-app.patch('/users/:id', (req, res) => {
-    const id = Number(req.params.id)
-    const userUpdate = {nome, email, sexo, telefone} = req.body; 
-    const index = users.findIndex(user => user.id == id);
+}),
+app.put('/users/:id', (req, res) => {
+    const id = Number(req.params.id);
 
-    users.splice(index,1,"");
+    const user = users.find(u => u.id === id);
+
+    console.log(user);
+    //desconstrução de codigo
+    const {nome, email, sexo, telefone} = req.body;
+
+    user.nome = nome;
+    user.email = email;
+    user.sexo = sexo;
+    user.telefone = telefone;
+
     res.status(201).json({result:"Atualizado!"});
-    })
+})
 
 app.listen(PORT, host, () => {
     console.log("Servidor rodando na porta: " + PORT);
